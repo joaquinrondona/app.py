@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import streamlit as st
 from tinydb import TinyDB, Query
 
-st.set_page_config(page_title="DigiBalance", page_icon="📱", layout="centered")
+st.set_page_config(page_title="DigiBalance", layout="centered")
 
 db = TinyDB("digibalance_web.json")
 usuarios = db.table("usuarios")
@@ -15,12 +15,34 @@ Q = Query()
 PUNTOS_RETO = 10
 PUNTOS_POR_NIVEL = 50
 
-ICONOS = {
-    "Redes sociales": "📱",
-    "Concentración": "🎯",
-    "Uso responsable de IA": "🤖",
-    "Uso académico": "📚",
+SVG = {
+    "movil": '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+    "objetivo": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    "chip": '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
+    "libro": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    "estrella": '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    "rayo": '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    "premio": '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
+    "subida": '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+    "check": '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    "bandera": '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
 }
+
+ICONOS = {
+    "Redes sociales": "movil",
+    "Concentración": "objetivo",
+    "Uso responsable de IA": "chip",
+    "Uso académico": "libro",
+}
+
+
+def icono(nombre, tam=18):
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{tam}" height="{tam}" viewBox="0 0 24 24" '
+        'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+        f'stroke-linejoin="round">{SVG[nombre]}</svg>'
+    )
+
 
 PREGUNTAS = [
     {
@@ -188,46 +210,49 @@ def completar_reto(nombre, reto):
 # ---------- Diseño ----------
 def color_puntaje(p):
     if p >= 70:
-        return "#17B39A"  # turquesa-verde
+        return "#2FD0C0"  # turquesa
     if p >= 40:
-        return "#E8A317"  # ámbar
-    return "#E5556A"  # coral
+        return "#F5B83D"  # ámbar
+    return "#FF6B81"  # coral
 
 
 ESTILO = """<style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 html, body, .stApp, .stMarkdown, .stMarkdown p, label, button, input, h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+.stApp { background: #050507; }
 #MainMenu, footer, header { visibility: hidden; }
 .block-container { max-width: 680px; padding-top: 1.5rem; padding-bottom: 4rem; }
-h2, h3 { color: #14213D; font-weight: 800; letter-spacing: -0.02em; }
-.hero { display: flex; align-items: center; gap: 16px; background: #FFFFFF; border: 1px solid #DCE8F0; border-radius: 24px; padding: 20px 22px; margin-bottom: 1rem; }
-.logo { flex: none; width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #3F66F2 0%, #2FC8B9 100%); display: flex; align-items: center; justify-content: center; font-family: 'Courier New', monospace; font-weight: 700; font-size: 1.7rem; color: #14213D; }
-.hero h1 { color: #14213D; margin: 0; padding: 0; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.hero p { color: #5B6B85; margin: 6px 0 0 0; font-size: .98rem; }
+h2, h3 { color: #F5F6FA; font-weight: 800; letter-spacing: -0.02em; }
+.hero { display: flex; align-items: center; gap: 16px; background: #111117; border: 1px solid #23232D; border-radius: 24px; padding: 20px 22px; margin-bottom: 1rem; }
+.logo { flex: none; width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #4C74FF 0%, #2FD0C0 100%); display: flex; align-items: center; justify-content: center; font-family: 'Courier New', monospace; font-weight: 700; font-size: 1.7rem; color: #0B0F1A; }
+.hero h1 { color: #F5F6FA; margin: 0; padding: 0; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.hero p { color: #9AA0B4; margin: 6px 0 0 0; font-size: .98rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1rem 0; }
-.stat { background: #FFFFFF; border: 1px solid #DCE8F0; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem; color: #14213D; }
-.stTabs [data-baseweb="tab-list"] { gap: 6px; background: #E3EEF3; padding: 5px; border-radius: 14px; }
-.stTabs [data-baseweb="tab"] { border-radius: 10px; padding: 8px 14px; height: auto; font-weight: 600; color: #5B6B85; }
-.stTabs [aria-selected="true"] { background: #FFFFFF; color: #3F66F2; box-shadow: 0 1px 4px rgba(20,33,61,.12); }
+.stat { background: #111117; border: 1px solid #23232D; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem; color: #F5F6FA; }
+.stTabs [data-baseweb="tab-list"] { gap: 6px; background: #111117; padding: 5px; border-radius: 14px; border: 1px solid #23232D; }
+.stTabs [data-baseweb="tab"] { border-radius: 10px; padding: 8px 14px; height: auto; font-weight: 600; color: #9AA0B4; }
+.stTabs [aria-selected="true"] { background: #1F1F2A; color: #FFFFFF; }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
-[data-testid="stBaseButton-primary"], button[kind="primary"] { background: linear-gradient(135deg, #3F66F2 0%, #2FC8B9 100%) !important; border: none !important; border-radius: 14px; padding: .75rem 1rem; }
-[data-testid="stBaseButton-primary"] p, button[kind="primary"] p { color: #FFFFFF; font-weight: 700; }
-[data-testid="stBaseButton-primary"]:hover, button[kind="primary"]:hover { filter: brightness(.93); }
-[data-testid="stBaseButton-secondary"], button[kind="secondary"] { background: #FFFFFF !important; border: 1.5px solid #DCE8F0 !important; border-radius: 16px; padding: .85rem 1rem; }
-[data-testid="stBaseButton-secondary"] p, button[kind="secondary"] p { color: #14213D; font-weight: 600; font-size: 1rem; }
-[data-testid="stBaseButton-secondary"]:hover, button[kind="secondary"]:hover { border-color: #3F66F2 !important; background: #F3F7FF !important; }
-[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 18px; border: 1px solid #DCE8F0; background: #FFFFFF; }
-[data-testid="stMetric"] { background: #FFFFFF; border: 1px solid #DCE8F0; border-radius: 16px; padding: 14px 16px; }
-[data-baseweb="input"] { border-radius: 12px; }
-.chip { display: inline-block; background: #E4ECFF; color: #3F66F2; padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; }
-.qlabel { font-size: .85rem; color: #5B6B85; font-weight: 600; }
-.qprog { height: 8px; background: #E3EEF3; border-radius: 999px; overflow: hidden; margin: 6px 0 16px 0; }
-.qprog > div { height: 100%; background: linear-gradient(90deg, #3F66F2, #2FC8B9); border-radius: 999px; }
-.qtexto { font-size: 1.45rem; font-weight: 800; color: #14213D; letter-spacing: -0.02em; line-height: 1.25; margin: 12px 0 18px 0; }
-.intro { background: #FFFFFF; border: 1px solid #DCE8F0; border-radius: 22px; padding: 22px; margin-bottom: 14px; }
-.intro b { color: #14213D; font-size: 1.15rem; }
-.intro p { color: #5B6B85; margin: 8px 0 0 0; }
-.res-hero { background: linear-gradient(135deg, #3F66F2 0%, #2FC8B9 100%); border-radius: 28px; padding: 28px 22px; text-align: center; margin: 6px 0 14px 0; }
+[data-testid="stBaseButton-primary"], button[kind="primary"] { background: linear-gradient(135deg, #4C74FF 0%, #2FD0C0 100%) !important; border: none !important; border-radius: 14px; padding: .75rem 1rem; }
+[data-testid="stBaseButton-primary"] p, button[kind="primary"] p { color: #0B0F1A; font-weight: 800; }
+[data-testid="stBaseButton-primary"]:hover, button[kind="primary"]:hover { filter: brightness(1.08); }
+[data-testid="stBaseButton-secondary"], button[kind="secondary"] { background: #111117 !important; border: 1.5px solid #2A2A36 !important; border-radius: 16px; padding: .85rem 1rem; }
+[data-testid="stBaseButton-secondary"] p, button[kind="secondary"] p { color: #F5F6FA; font-weight: 600; font-size: 1rem; }
+[data-testid="stBaseButton-secondary"]:hover, button[kind="secondary"]:hover { border-color: #4C74FF !important; background: #171724 !important; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 18px; border: 1px solid #23232D; background: #111117; }
+[data-testid="stMetric"] { background: #111117; border: 1px solid #23232D; border-radius: 16px; padding: 14px 16px; }
+[data-baseweb="input"] { border-radius: 12px; background: #111117; border: 1px solid #2A2A36; }
+[data-baseweb="input"] input { color: #F5F6FA; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(76,116,255,.16); color: #8FA8FF; padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; }
+.chip svg { flex: none; }
+.qlabel { font-size: .85rem; color: #9AA0B4; font-weight: 600; }
+.qprog { height: 8px; background: #23232D; border-radius: 999px; overflow: hidden; margin: 6px 0 16px 0; }
+.qprog > div { height: 100%; background: linear-gradient(90deg, #4C74FF, #2FD0C0); border-radius: 999px; }
+.qtexto { font-size: 1.45rem; font-weight: 800; color: #F5F6FA; letter-spacing: -0.02em; line-height: 1.25; margin: 12px 0 18px 0; }
+.intro { background: #111117; border: 1px solid #23232D; border-radius: 22px; padding: 22px; margin-bottom: 14px; }
+.intro b { color: #F5F6FA; font-size: 1.15rem; }
+.intro p { color: #9AA0B4; margin: 8px 0 0 0; }
+.res-hero { background: linear-gradient(135deg, #4C74FF 0%, #2FD0C0 100%); border-radius: 28px; padding: 28px 22px; text-align: center; margin: 6px 0 14px 0; }
 .anillo { position: relative; width: 170px; height: 170px; margin: 0 auto; }
 .anillo-arco { position: absolute; inset: 0; border-radius: 50%; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px)); mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px)); }
 .anillo-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -235,29 +260,28 @@ h2, h3 { color: #14213D; font-weight: 800; letter-spacing: -0.02em; }
 .anillo-centro .de { font-size: .85rem; color: rgba(11,15,26,.75); font-weight: 600; }
 .res-nivel { display: inline-block; background: #0B0F1A; color: #FFFFFF; padding: 6px 16px; border-radius: 999px; font-weight: 800; margin-top: 18px; }
 .res-msg { color: #0B0F1A; margin: 12px 0 0 0; font-size: 1rem; font-weight: 600; }
-.res-nivel { display: inline-block; background: #FFFFFF; color: #14213D; padding: 6px 16px; border-radius: 999px; font-weight: 800; margin-top: 18px; }
-.res-msg { color: #FFFFFF; margin: 12px 0 0 0; font-size: 1rem; font-weight: 500; }
 .fila { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .etq { padding: 6px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; }
-.etq-ok { background: #DDF6F1; color: #0E8A75; }
-.etq-mal { background: #FFE6EA; color: #C03550; }
+.etq-ok { background: rgba(47,208,192,.15); color: #2FD0C0; }
+.etq-mal { background: rgba(255,107,129,.15); color: #FF6B81; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-.acard { background: #FFFFFF; border: 1px solid #DCE8F0; border-radius: 20px; padding: 16px; }
-.aicon { font-size: 1.5rem; }
-.aname { font-weight: 700; color: #14213D; font-size: .92rem; margin: 6px 0 2px 0; }
+.acard { background: #111117; border: 1px solid #23232D; border-radius: 20px; padding: 16px; }
+.aicon { color: #8FA8FF; }
+.aname { font-weight: 700; color: #F5F6FA; font-size: .92rem; margin: 8px 0 2px 0; }
 .ascore { font-size: 1.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
-.ascore span { font-size: .8rem; color: #5B6B85; font-weight: 600; }
-.barra-fondo { height: 10px; background: #E3EEF3; border-radius: 999px; overflow: hidden; }
+.ascore span { font-size: .8rem; color: #9AA0B4; font-weight: 600; }
+.barra-fondo { height: 10px; background: #23232D; border-radius: 999px; overflow: hidden; }
 .barra-relleno { height: 100%; border-radius: 999px; }
-.reto-texto { font-size: 1.05rem; color: #14213D; margin: 10px 0 6px 0; font-weight: 500; }
-.nivel-card { background: #FFFFFF; border: 1px solid #DCE8F0; border-radius: 20px; padding: 18px; margin-bottom: 14px; }
-.nivel-top { display: flex; justify-content: space-between; font-weight: 800; color: #14213D; margin-bottom: 10px; }
-.nivel-sub { font-size: .85rem; color: #5B6B85; margin-top: 8px; }
+.reto-texto { font-size: 1.05rem; color: #F5F6FA; margin: 10px 0 6px 0; font-weight: 500; }
+.nivel-card { background: #111117; border: 1px solid #23232D; border-radius: 20px; padding: 18px; margin-bottom: 14px; }
+.nivel-top { display: flex; justify-content: space-between; font-weight: 800; color: #F5F6FA; margin-bottom: 10px; }
+.nivel-sub { font-size: .85rem; color: #9AA0B4; margin-top: 8px; }
 .insig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-.insig { background: #FFFFFF; border: 1px solid #DCE8F0; border-radius: 18px; padding: 14px 8px; text-align: center; }
-.insig.off { opacity: .4; filter: grayscale(1); }
-.insig .ico { font-size: 1.8rem; }
-.insig .nom { font-size: .78rem; font-weight: 700; color: #14213D; margin-top: 6px; line-height: 1.2; }
+.insig { background: #111117; border: 1px solid #23232D; border-radius: 18px; padding: 16px 8px; text-align: center; }
+.insig .ico { color: #2FD0C0; display: flex; justify-content: center; }
+.insig.off { opacity: .35; }
+.insig.off .ico { color: #9AA0B4; }
+.insig .nom { font-size: .78rem; font-weight: 700; color: #F5F6FA; margin-top: 8px; line-height: 1.2; }
 </style>"""
 st.markdown(ESTILO, unsafe_allow_html=True)
 
@@ -288,7 +312,7 @@ def render_resultado(indice, areas):
             f'<span class="etq etq-mal">A mejorar: {debil}</span></div>'
         )
     tarjetas = "".join(
-        f'<div class="acard"><div class="aicon">{ICONOS[a]}</div>'
+        f'<div class="acard"><div class="aicon">{icono(ICONOS[a], 24)}</div>'
         f'<div class="aname">{a}</div>'
         f'<div class="ascore" style="color:{color_puntaje(p)};">{p}<span>/100</span></div>'
         f'<div class="barra-fondo"><div class="barra-relleno" '
@@ -319,7 +343,7 @@ def pantalla_quiz():
     st.markdown(
         f'<div class="qlabel">Pregunta {i + 1} de {total}</div>'
         f'<div class="qprog"><div style="width:{i / total * 100}%;"></div></div>'
-        f'<span class="chip">{ICONOS[p["area"]]} {p["area"]}</span>'
+        f'<span class="chip">{icono(ICONOS[p["area"]])} {p["area"]}</span>'
         f'<div class="qtexto">{p["texto"]}</div>',
         unsafe_allow_html=True,
     )
@@ -356,8 +380,8 @@ if not nombre:
 user = obtener_usuario(nombre)
 niv = user["puntos"] // PUNTOS_POR_NIVEL + 1
 st.markdown(
-    f'<div class="chips"><span class="stat">⭐ {user["puntos"]} pts</span>'
-    f'<span class="stat">🔥 {user["racha"]} día(s)</span>'
+    f'<div class="chips"><span class="stat">{user["puntos"]} puntos</span>'
+    f'<span class="stat">Racha: {user["racha"]} día(s)</span>'
     f'<span class="stat">Nivel {niv}</span></div>',
     unsafe_allow_html=True,
 )
@@ -408,7 +432,7 @@ with tab_retos:
         for r in pendientes:
             with st.container(border=True):
                 st.markdown(
-                    f'<span class="chip">{ICONOS[r["area"]]} {r["area"]}</span>',
+                    f'<span class="chip">{icono(ICONOS[r["area"]])} {r["area"]}</span>',
                     unsafe_allow_html=True,
                 )
                 st.markdown(f'<p class="reto-texto">{r["texto"]}</p>', unsafe_allow_html=True)
@@ -419,7 +443,7 @@ with tab_retos:
                     use_container_width=True,
                 ):
                     completar_reto(nombre, r)
-                    st.toast(f"¡Reto completado! +{r['puntos']} puntos", icon="🎉")
+                    st.toast(f"Reto completado: +{r['puntos']} puntos")
                     st.rerun()
 
 # --- Progreso ---
@@ -435,7 +459,7 @@ with tab_progreso:
         f'<span>{xp}/{PUNTOS_POR_NIVEL} pts</span></div>'
         f'<div class="barra-fondo"><div class="barra-relleno" '
         f'style="width:{xp / PUNTOS_POR_NIVEL * 100}%; '
-        f'background: linear-gradient(90deg, #3F66F2, #2FC8B9);"></div></div>'
+        f'background: linear-gradient(90deg, #4C74FF, #2FD0C0);"></div></div>'
         f'<div class="nivel-sub">Cada reto suma {PUNTOS_RETO} puntos. '
         f'Cada {PUNTOS_POR_NIVEL} puntos subes de nivel.</div></div>',
         unsafe_allow_html=True,
@@ -447,7 +471,7 @@ with tab_progreso:
         c2.metric("Puntuación actual", historial[-1], historial[-1] - historial[0])
         if len(historial) > 1:
             st.write("Evolución: " + " → ".join(str(h) for h in historial))
-            st.line_chart(historial, color="#3F66F2")
+            st.line_chart(historial, color="#2FD0C0")
     else:
         st.info("Aún no has hecho ninguna evaluación.")
 
@@ -457,16 +481,16 @@ with tab_progreso:
     mejor = max(historial) if historial else 0
     mejoro = len(historial) > 1 and historial[-1] > historial[0]
     insignias = [
-        ("🚀", "Primera evaluación", len(historial) >= 1),
-        ("🎯", "Primer reto", completados >= 1),
-        ("🔥", "Racha de 3 días", user["racha"] >= 3),
-        ("🏅", "5 retos completados", completados >= 5),
-        ("🌟", "Índice de 70 o más", mejor >= 70),
-        ("📈", "Mejoraste tu índice", mejoro),
+        ("bandera", "Primera evaluación", len(historial) >= 1),
+        ("check", "Primer reto", completados >= 1),
+        ("rayo", "Racha de 3 días", user["racha"] >= 3),
+        ("premio", "5 retos completados", completados >= 5),
+        ("estrella", "Índice de 70 o más", mejor >= 70),
+        ("subida", "Mejoraste tu índice", mejoro),
     ]
     html = "".join(
-        f'<div class="insig{"" if ok else " off"}"><div class="ico">{ico}</div>'
+        f'<div class="insig{"" if ok else " off"}"><div class="ico">{icono(ic, 28)}</div>'
         f'<div class="nom">{nom}</div></div>'
-        for ico, nom, ok in insignias
+        for ic, nom, ok in insignias
     )
     st.markdown(f'<div class="insig-grid">{html}</div>', unsafe_allow_html=True)
