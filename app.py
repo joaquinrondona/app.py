@@ -1,4 +1,4 @@
-gimport random
+import random
 from datetime import date, timedelta
 
 import streamlit as st
