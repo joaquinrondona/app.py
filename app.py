@@ -1,4 +1,4 @@
-import random
+gimport random
 from datetime import date, timedelta
 
 import streamlit as st
@@ -228,10 +228,13 @@ h2, h3 { color: #14213D; font-weight: 800; letter-spacing: -0.02em; }
 .intro b { color: #14213D; font-size: 1.15rem; }
 .intro p { color: #5B6B85; margin: 8px 0 0 0; }
 .res-hero { background: linear-gradient(135deg, #3F66F2 0%, #2FC8B9 100%); border-radius: 28px; padding: 28px 22px; text-align: center; margin: 6px 0 14px 0; }
-.anillo { width: 170px; height: 170px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
-.anillo-centro { width: 134px; height: 134px; border-radius: 50%; background: rgba(255,255,255,.16); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.anillo-centro .num { font-size: 3rem; font-weight: 800; line-height: 1; color: #FFFFFF; }
-.anillo-centro .de { font-size: .8rem; color: rgba(255,255,255,.85); }
+.anillo { position: relative; width: 170px; height: 170px; margin: 0 auto; }
+.anillo-arco { position: absolute; inset: 0; border-radius: 50%; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px)); mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px)); }
+.anillo-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.anillo-centro .num { font-size: 3.2rem; font-weight: 800; line-height: 1; color: #0B0F1A; }
+.anillo-centro .de { font-size: .85rem; color: rgba(11,15,26,.75); font-weight: 600; }
+.res-nivel { display: inline-block; background: #0B0F1A; color: #FFFFFF; padding: 6px 16px; border-radius: 999px; font-weight: 800; margin-top: 18px; }
+.res-msg { color: #0B0F1A; margin: 12px 0 0 0; font-size: 1rem; font-weight: 600; }
 .res-nivel { display: inline-block; background: #FFFFFF; color: #14213D; padding: 6px 16px; border-radius: 999px; font-weight: 800; margin-top: 18px; }
 .res-msg { color: #FFFFFF; margin: 12px 0 0 0; font-size: 1rem; font-weight: 500; }
 .fila { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -261,9 +264,10 @@ st.markdown(ESTILO, unsafe_allow_html=True)
 
 def anillo(indice):
     return (
-        f'<div class="anillo" style="background: conic-gradient(#FFFFFF {indice * 3.6}deg, rgba(255,255,255,.28) 0deg);">'
+        '<div class="anillo">'
+        f'<div class="anillo-arco" style="background: conic-gradient(#0B0F1A {indice * 3.6}deg, rgba(11,15,26,.2) 0deg);"></div>'
         f'<div class="anillo-centro"><span class="num">{indice}</span>'
-        f'<span class="de">de 100</span></div></div>'
+        '<span class="de">de 100</span></div></div>'
     )
 
 
